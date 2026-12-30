@@ -140,6 +140,30 @@ class NumartErpClient
         return $this->send('POST', '/api/v1/integrasi/pelanggan/'.$id.'/referral', ['kode' => $code])['data'];
     }
 
+    /**
+     * Pendaftaran member dari web → menunggu persetujuan admin gudang di Backoffice ERP. `ref` unik per formulir: kiriman ulang aman.
+     *
+     * @param  array{ref:string, nama:string, hp:string, email?:string|null, alamat:string, wilayah:array<string,string>, jenis:string, nama_warung?:string|null}  $data
+     * @return array{kode:string, nama:string, status:string, catatan:string|null, kartu:string|null}
+     */
+    public function submitMemberApplication(array $data, string $ktpBinary, ?string $businessPhotoBinary = null): array
+    {
+        return $this->send('POST', '/api/v1/integrasi/pelanggan/pendaftaran', array_filter($data + ['ktp_base64' => base64_encode($ktpBinary),
+            'foto_warung_base64' => $businessPhotoBinary !== null ? base64_encode($businessPhotoBinary) : null], fn ($v) => $v !== null && $v !== ''))['data'];
+    }
+
+    /** Status pendaftaran; kode & HP harus cocok (selain itu RuntimeException 404). `kartu` terisi setelah disetujui. */
+    public function memberApplicationStatus(string $code, string $phone): array
+    {
+        return $this->send('POST', '/api/v1/integrasi/pelanggan/pendaftaran/status', ['kode' => $code, 'hp' => $phone])['data'];
+    }
+
+    /** @return list<array{kode:string, nama:string}> pilihan wilayah berjenjang */
+    public function regions(string $level, ?string $parent = null): array
+    {
+        return $this->send('GET', '/api/v1/integrasi/wilayah/'.$level.($parent ? '?induk='.rawurlencode($parent) : ''))['data'];
+    }
+
     public function customerHistory(int $id, int $limit = 30): array
     {
         return $this->send('GET', '/api/v1/integrasi/pelanggan/'.$id.'/riwayat?batas='.$limit)['data'];

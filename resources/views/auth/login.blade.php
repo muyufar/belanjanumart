@@ -28,5 +28,9 @@
             </div>
             <button class="btn block" type="submit">Masuk</button>
         </form>
+        @if(\App\Support\NumartSource::erp())
+            <p class="muted" style="text-align:center;margin:18px 0 0;line-height:1.9">Belum punya kartu? <a href="{{ route('register') }}" style="color:var(--primary);font-weight:600">Daftar member</a><br>
+                <a href="{{ route('register.status') }}" style="color:var(--primary);font-weight:600">Cek status pendaftaran</a></p>
+        @endif
     </div>
 @endsection

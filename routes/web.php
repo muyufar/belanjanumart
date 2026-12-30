@@ -10,6 +10,7 @@ use App\Http\Controllers\Backoffice\AffiliateCommissionController as BackofficeA
 use App\Http\Controllers\Backoffice\AffiliateKaderController as BackofficeAffiliateKaderController;
 use App\Http\Controllers\Backoffice\DashboardController as BackofficeDashboardController;
 use App\Http\Controllers\Auth\MarketplaceLoginController;
+use App\Http\Controllers\Auth\MarketplaceRegisterController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\MemberVerificationController;
@@ -22,7 +23,12 @@ Route::get('/masuk', [MarketplaceLoginController::class, 'create'])->name('login
 Route::post('/masuk', [MarketplaceLoginController::class, 'store']);
 Route::post('/keluar', [MarketplaceLoginController::class, 'destroy'])->name('logout');
 
-Route::redirect('/daftar', '/masuk')->name('register');
+// Daftar member: diteruskan ke ERP, aktif setelah disetujui admin gudang
+Route::get('/daftar', [MarketplaceRegisterController::class, 'create'])->name('register');
+Route::post('/daftar', [MarketplaceRegisterController::class, 'store'])->middleware('throttle:10,10,daftar')->name('register.store');
+Route::get('/daftar/status', [MarketplaceRegisterController::class, 'status'])->middleware('throttle:30,1,daftar-status')->name('register.status');
+Route::post('/daftar/status', [MarketplaceRegisterController::class, 'lookup'])->middleware('throttle:10,5,daftar-cek')->name('register.lookup');
+Route::get('/daftar/wilayah/{level}', [MarketplaceRegisterController::class, 'regions'])->whereIn('level', ['provinsi', 'kabupaten', 'kecamatan', 'desa'])->middleware('throttle:120,1,wilayah')->name('register.regions');
 Route::redirect('/aktivasi', '/masuk');
 Route::redirect('/lupa-password', '/masuk');
 Route::redirect('/ganti-password', '/masuk');

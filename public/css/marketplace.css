@@ -1902,3 +1902,31 @@ body.quick-view-open {
 @media (min-width: 640px) {
     .grid { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* ── Daftar member ── */
+.reg { max-width: 620px; margin: 16px auto; }
+.reg [hidden] { display: none; }
+.reg__title { margin: 0 0 8px; font-size: 1.35rem; font-weight: 800; }
+.reg__lead { margin: 0 0 20px; line-height: 1.5; }
+.reg__error { margin: 0 0 16px; }
+.reg__sub { margin: 24px 0 12px; font-size: 1rem; font-weight: 700; }
+.reg__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); column-gap: 14px; }
+.reg__kinds { border: 0; padding: 0; margin: 0 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.reg__kinds legend { font-size: 0.8rem; font-weight: 600; margin-bottom: 8px; color: var(--muted); }
+.reg__kinds label { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; }
+.reg__kinds label:has(:checked) { border-color: var(--primary); background: var(--primary-soft); }
+.reg__kinds input, .reg__agree input { accent-color: var(--primary); margin-top: 3px; flex: none; }
+.reg__kinds span { font-size: 0.8rem; color: var(--muted); }
+.reg__kinds b { display: block; font-size: 0.92rem; color: var(--text); }
+.reg__photo input { padding: 10px; font-size: 0.85rem; }
+.reg__photo img { display: block; width: 100%; max-height: 200px; object-fit: contain; margin-top: 8px; border-radius: var(--radius-sm); background: var(--img-bg); }
+.reg__agree { display: flex; gap: 10px; align-items: flex-start; font-size: 0.85rem; line-height: 1.5; margin: 4px 0 18px; }
+.reg__foot { text-align: center; margin: 18px 0 0; line-height: 1.9; }
+.reg__foot a { color: var(--primary); font-weight: 600; }
+.reg a.btn { box-sizing: border-box; text-decoration: none; }
+.reg__status { padding: 18px; margin: 12px 0 16px; border-radius: var(--radius); background: var(--accent-soft); }
+.reg__status--approved { background: var(--primary-soft); }
+.reg__status > b { font-size: 1.1rem; }
+.reg__status p { margin: 8px 0 0; font-size: 0.9rem; line-height: 1.55; overflow-wrap: anywhere; }
+.reg__card { display: block; margin-top: 12px; padding: 12px; border-radius: var(--radius-sm); background: var(--surface); text-align: center; font-size: 1.25rem; font-weight: 800; letter-spacing: 0.05em; user-select: all; }
+.reg__lookup { margin-top: 24px; }
