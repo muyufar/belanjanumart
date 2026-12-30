@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Backoffice — {{ config('marketplace.name') }}</title>
-    <link rel="stylesheet" href="{{ asset('css/marketplace.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\VersionedAsset::url('css/marketplace.css') }}">
 </head>
 <body class="app-body">
     <div class="panel" style="max-width:400px;margin:48px auto;padding:24px">

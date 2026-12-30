@@ -53,5 +53,5 @@
 @endsection
 
 @push('scripts')
-<script src="{{ asset('js/catalog-filters.js') }}" defer></script>
+<script src="{{ \App\Support\VersionedAsset::url('js/catalog-filters.js') }}" defer></script>
 @endpush

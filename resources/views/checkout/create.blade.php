@@ -178,8 +178,8 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/checkout-gps.js') }}" defer></script>
+    <script src="{{ \App\Support\VersionedAsset::url('js/checkout-gps.js') }}" defer></script>
     @if($affiliateMembers->isNotEmpty())
-        <script src="{{ asset('js/checkout-beneficiary.js') }}" defer></script>
+        <script src="{{ \App\Support\VersionedAsset::url('js/checkout-beneficiary.js') }}" defer></script>
     @endif
 @endpush

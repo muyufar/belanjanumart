@@ -24,8 +24,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/marketplace.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/desktop.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\VersionedAsset::url('css/marketplace.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\VersionedAsset::url('css/desktop.css') }}">
 </head>
 <body class="app-body">
 <div class="app-layout">
@@ -56,8 +56,8 @@
         @include('layouts.partials.quick-view-modal')
     </div>
 </div>
-<script src="{{ asset('js/theme.js') }}" defer></script>
-<script src="{{ asset('js/quick-view.js') }}" defer></script>
+<script src="{{ \App\Support\VersionedAsset::url('js/theme.js') }}" defer></script>
+<script src="{{ \App\Support\VersionedAsset::url('js/quick-view.js') }}" defer></script>
 @stack('scripts')
 </body>
 </html>

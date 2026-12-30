@@ -53,6 +53,7 @@ class MemberRegistrationTest extends TestCase
     public function test_registration_is_sent_to_erp_and_waits_for_approval(): void
     {
         $this->get('/daftar')->assertOk()->assertSee('Kirim pendaftaran');
+        $this->get('/daftar')->assertSee('css/marketplace.css?v='.filemtime(public_path('css/marketplace.css')), false);   // CSS lama tidak tertinggal di cache browser
         $this->get('/masuk')->assertOk()->assertSee('/daftar', false);
         $this->postJson('/daftar', $this->isian())->assertCreated()->assertJson(['url' => route('register.status')]);
 

@@ -48,5 +48,5 @@
         </form>
         <p class="muted reg__foot">Sudah mendaftar? <a href="{{ route('register.status') }}">Cek status pendaftaran</a><br>Sudah punya kartu? <a href="{{ route('login') }}">Masuk</a></p>
     </div>
-    <script src="{{ asset('js/register.js') }}" defer></script>
+    <script src="{{ \App\Support\VersionedAsset::url('js/register.js') }}" defer></script>
 @endsection

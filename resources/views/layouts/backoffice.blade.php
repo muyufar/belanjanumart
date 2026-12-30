@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Backoffice') — {{ config('marketplace.name') }}</title>
-    <link rel="stylesheet" href="{{ asset('css/marketplace.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backoffice.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\VersionedAsset::url('css/marketplace.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\VersionedAsset::url('css/backoffice.css') }}">
 </head>
 <body class="app-body backoffice-body">
 <div class="backoffice-layout">

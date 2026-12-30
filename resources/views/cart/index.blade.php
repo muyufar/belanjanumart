@@ -83,5 +83,5 @@
 @endsection
 
 @push('scripts')
-<script src="{{ asset('js/cart-qty.js') }}" defer></script>
+<script src="{{ \App\Support\VersionedAsset::url('js/cart-qty.js') }}" defer></script>
 @endpush
