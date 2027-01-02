@@ -29,13 +29,15 @@ class MarketplaceRegisterController extends Controller
 
     public function __construct(protected NumartErpClient $erp) {}
 
-    public function create(): View|RedirectResponse
+    public function create(Request $request): View|RedirectResponse
     {
         if (! NumartSource::erp()) {
             return redirect()->route('login')->with('error', 'Pendaftaran member lewat website belum dibuka. Silakan daftar di toko NUMART terdekat.');
         }
 
-        return view('auth.register', ['cartCount' => 0, 'ref' => old('ref') ?: 'web-'.Str::uuid()]);
+        $referral = $request->query('referral');   // tautan yang dibagikan kader: /daftar?referral=KDR-…
+
+        return view('auth.register', ['cartCount' => 0, 'referral' => is_string($referral) ? mb_substr($referral, 0, 20) : '', 'ref' => old('ref') ?: 'web-'.Str::uuid()]);
     }
 
     public function store(Request $request): RedirectResponse|JsonResponse
@@ -44,7 +46,7 @@ class MarketplaceRegisterController extends Controller
 
         $rules = ['ref' => 'required|string|min:8|max:64', 'jenis' => ['required', Rule::in(['perorangan', 'warung'])], 'nama' => 'required|string|max:255',
             'nama_warung' => 'exclude_unless:jenis,warung|required|string|max:150', 'hp' => ['required', 'string', 'max:30', 'regex:/^[\s\-.()]*(\+?62|0)?[\s\-.()]*8[\d\s\-.()]{7,20}$/'],
-            'email' => 'nullable|email|max:255', 'alamat' => 'required|string|min:5|max:500',
+            'email' => 'nullable|email|max:255', 'kode_referral' => 'nullable|string|max:20', 'alamat' => 'required|string|min:5|max:500',
             'ktp' => 'required|image|mimes:jpg,jpeg,png,webp|max:3000', 'foto_warung' => 'exclude_unless:jenis,warung|required|image|mimes:jpg,jpeg,png,webp|max:3000', 'setuju' => 'accepted'];
         foreach (self::LEVELS as $l) {
             $rules["wilayah.$l"] = 'required|string|max:100';
@@ -55,14 +57,14 @@ class MarketplaceRegisterController extends Controller
             'email' => 'Alamat email tidak benar.', 'min' => ':attribute terlalu pendek.', 'max' => ':attribute terlalu panjang.', 'regex' => ':attribute tidak benar.', 'in' => ':attribute tidak benar.',
             'image' => ':attribute harus berupa gambar.', 'mimes' => ':attribute harus JPG, PNG, atau WebP.', 'uploaded' => ':attribute gagal diunggah, coba foto yang lebih kecil.',
             'ktp.max' => 'Foto KTP maksimal 3 MB.', 'foto_warung.max' => 'Foto warung maksimal 3 MB.',
-        ], ['jenis' => 'Jenis member', 'nama' => 'Nama', 'nama_warung' => 'Nama warung', 'hp' => 'Nomor HP', 'alamat' => 'Alamat', 'ktp' => 'Foto KTP', 'foto_warung' => 'Foto warung',
+        ], ['jenis' => 'Jenis member', 'nama' => 'Nama', 'nama_warung' => 'Nama warung', 'kode_referral' => 'Kode referral', 'hp' => 'Nomor HP', 'alamat' => 'Alamat', 'ktp' => 'Foto KTP', 'foto_warung' => 'Foto warung',
             'wilayah.provinsi' => 'Provinsi', 'wilayah.kabupaten' => 'Kabupaten / kota', 'wilayah.kecamatan' => 'Kecamatan', 'wilayah.desa' => 'Desa / kelurahan',
             'wilayah.kode_provinsi' => 'Provinsi', 'wilayah.kode_kabupaten' => 'Kabupaten / kota', 'wilayah.kode_kecamatan' => 'Kecamatan', 'wilayah.kode_desa' => 'Desa / kelurahan']);
 
         try {
             $a = $this->erp->submitMemberApplication([
                 'ref' => $d['ref'], 'nama' => $d['nama'], 'hp' => $d['hp'], 'email' => $d['email'] ?? null, 'alamat' => $d['alamat'],
-                'wilayah' => $d['wilayah'], 'jenis' => $d['jenis'], 'nama_warung' => $d['nama_warung'] ?? null,
+                'wilayah' => $d['wilayah'], 'jenis' => $d['jenis'], 'nama_warung' => $d['nama_warung'] ?? null, 'kode_referral' => $d['kode_referral'] ?? null,
             ], $request->file('ktp')->get(), isset($d['foto_warung']) ? $request->file('foto_warung')->get() : null);
         } catch (RuntimeException $e) {
             throw ValidationException::withMessages(['form' => $this->message($e, 'Pendaftaran gagal dikirim.')]);

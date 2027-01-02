@@ -24,6 +24,7 @@
             <div class="field" data-warung><label for="r_warung">Nama warung</label><input id="r_warung" name="nama_warung" value="{{ old('nama_warung') }}" maxlength="150" required></div>
             <div class="field"><label for="r_hp">No. HP / WhatsApp</label><input id="r_hp" type="tel" name="hp" value="{{ old('hp') }}" maxlength="30" autocomplete="tel" inputmode="tel" placeholder="081234567890" required></div>
             <div class="field"><label for="r_email">Email (opsional)</label><input id="r_email" type="email" name="email" value="{{ old('email') }}" maxlength="255" autocomplete="email"></div>
+            <div class="field"><label for="r_referral">Kode referral (opsional)</label><input id="r_referral" name="kode_referral" value="{{ old('kode_referral', $referral) }}" maxlength="20" placeholder="KDR-XXXXXX" autocomplete="off" style="text-transform:uppercase" aria-describedby="r_referral_hint"><p class="muted" id="r_referral_hint" style="margin:6px 0 0">Isi bila Anda diajak oleh mitra kader NUMART.</p></div>
 
             <h2 class="reg__sub">Alamat</h2>
             <div class="reg__grid">

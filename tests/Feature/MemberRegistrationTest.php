@@ -55,10 +55,12 @@ class MemberRegistrationTest extends TestCase
         $this->get('/daftar')->assertOk()->assertSee('Kirim pendaftaran');
         $this->get('/daftar')->assertSee('css/marketplace.css?v='.filemtime(public_path('css/marketplace.css')), false);   // CSS lama tidak tertinggal di cache browser
         $this->get('/masuk')->assertOk()->assertSee('/daftar', false);
-        $this->postJson('/daftar', $this->isian())->assertCreated()->assertJson(['url' => route('register.status')]);
+        $this->get('/daftar?referral=KDR-UJI001')->assertOk()->assertSee('value="KDR-UJI001"', false);
+        $this->postJson('/daftar', $this->isian(['kode_referral' => 'KDR-UJI001']))->assertCreated()->assertJson(['url' => route('register.status')]);
 
         $body = $this->calls[0]['body'];
         $this->assertSame(['web-ref-0001', 'warung', 'Warung Rina', '33.08.15.2001'], [$body['ref'], $body['jenis'], $body['nama_warung'], $body['wilayah']['kode_desa']]);
+        $this->assertSame('KDR-UJI001', $body['kode_referral']);
         $this->assertSame([true, true], [getimagesizefromstring(base64_decode($body['ktp_base64'])) !== false, getimagesizefromstring(base64_decode($body['foto_warung_base64'])) !== false]);
         $this->assertSame(0, User::count(), 'belum ada akun sebelum disetujui');
         $this->assertGuest();
@@ -90,6 +92,7 @@ class MemberRegistrationTest extends TestCase
         // perorangan: isian warung diabaikan
         $this->postJson('/daftar', $this->isian(['jenis' => 'perorangan', 'foto_warung' => null, 'nama_warung' => '']))->assertCreated();
         $this->assertArrayNotHasKey('nama_warung', $this->calls[0]['body']);
+        $this->assertArrayNotHasKey('kode_referral', $this->calls[0]['body']);
 
         $this->error = [422, 'VALIDATION', 'Nomor HP ini sudah terdaftar sebagai member.'];
         $this->postJson('/daftar', $this->isian())->assertStatus(422)->assertJsonPath('errors.form.0', 'Nomor HP ini sudah terdaftar sebagai member.');

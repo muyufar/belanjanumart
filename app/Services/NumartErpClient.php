@@ -143,7 +143,7 @@ class NumartErpClient
     /**
      * Pendaftaran member dari web → menunggu persetujuan admin gudang di Backoffice ERP. `ref` unik per formulir: kiriman ulang aman.
      *
-     * @param  array{ref:string, nama:string, hp:string, email?:string|null, alamat:string, wilayah:array<string,string>, jenis:string, nama_warung?:string|null}  $data
+     * @param  array{ref:string, nama:string, hp:string, email?:string|null, alamat:string, wilayah:array<string,string>, jenis:string, nama_warung?:string|null, kode_referral?:string|null}  $data
      * @return array{kode:string, nama:string, status:string, catatan:string|null, kartu:string|null}
      */
     public function submitMemberApplication(array $data, string $ktpBinary, ?string $businessPhotoBinary = null): array
